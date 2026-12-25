@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -55,7 +56,7 @@ export function ContactForm() {
       <div className="sm:col-span-2"><TextArea label="Your message" placeholder="Tell us about your business and your objectives" {...f("message")} /></div>
       <div className="flex flex-wrap items-center gap-5 sm:col-span-2">
         <Button type="submit" disabled={isSubmitting}>{isSubmitting ? "Sending" : "Send enquiry"}</Button>
-        <p className="max-w-xs text-[0.95rem] text-wine">Your details are used only to respond to your enquiry.</p>
+        <p className="max-w-xs text-[0.95rem] text-wine">We use your details to respond to your enquiry. Read our <Link className="link" href="/privacy">Privacy Policy</Link>.</p>
       </div>
     </form>
   );

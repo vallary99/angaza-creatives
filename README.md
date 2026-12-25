@@ -33,13 +33,22 @@ from the calculator, set `active: false`. Once Finance approves the prices, set 
    Until then the forms ask visitors to send their completed request by WhatsApp or email.
 4. Add real projects to `content/projects.ts`. While the list is empty, the Work page and its
    menu links stay hidden. Add `outcomes` only when the figures are real and approved.
-5. Add a privacy notice and spam protection or rate limiting for the two API routes.
+5. Check `app/privacy/page.tsx` and `app/terms/page.tsx` against how the business really works
+   (registered name, providers, retention periods) and have a Kenyan advocate review them.
+   Update them before adding analytics, advertising tags or a mailing list.
+6. Add spam protection or rate limiting for the two API routes.
 
 ## How submissions work
 
 `components` -> `lib/submit.ts` -> `app/api/*` (validates, recalculates the price) ->
 `lib/integrations` (`email.ts`, `storage.ts`). Add a channel by writing a function that returns
 `"sent"` or `"off"` and listing it in `lib/integrations/index.ts`.
+
+## Navigation
+
+Computers show the page links at the top (`components/layout/Header.tsx`). Phones and tablets show Home, About,
+Services and Contact in a bar at the bottom (`components/layout/BottomNav.tsx`), with Get a Quote beside the logo
+and the WhatsApp icon just above the bar.
 
 ## Look
 

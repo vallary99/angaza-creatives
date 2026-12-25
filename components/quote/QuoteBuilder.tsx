@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import { Check, Plus } from "lucide-react";
@@ -160,7 +161,7 @@ function QuoteForm({ value: d, patch, set, ready }: ReturnType<typeof useDraft<Q
             <TextField label="Phone number" type="tel" autoComplete="tel" placeholder="+254 712 345 678" {...f("phone")} />
             <TextField label="Website" optional inputMode="url" autoComplete="url" placeholder="company.co.ke" {...f("website")} />
           </div>
-          <div className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-5"><Button type="submit" disabled={sending} className="px-9">{sending ? "Sending" : "Send my request"}</Button><p className="max-w-xs text-[0.95rem]">Your details are used only to prepare your quotation.</p></div>
+          <div className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-5"><Button type="submit" disabled={sending} className="px-9">{sending ? "Sending" : "Send my request"}</Button><p className="max-w-xs text-[0.95rem]">We use your details to prepare your quotation. Read our <Link className="link" href="/privacy">Privacy Policy</Link>.</p></div>
         </section>
         {pricing.showPrices && complete && <Quotation draft={{ ...d, services }} estimate={e} onCurrency={(currency) => patch({ currency })} />}
       </div>
