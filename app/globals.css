@@ -58,7 +58,9 @@
 /* Phones and tablets: keep focused items clear of the bottom navigation, and hide it while someone types. */
 @media (width < 64rem) {
   html { scroll-padding-bottom: 6rem; }
-  body:has(:is(input:not([type="checkbox"], [type="radio"]), textarea):focus) :is(.bottom-nav, .whatsapp-chat) { display: none; }
+  body:has(:is(input:not([type="checkbox"], [type="radio"]), textarea):focus) :is(.bottom-nav, .whatsapp-chat, .analytics-consent) { display: none; }
+  /* The cookie question takes the WhatsApp icon's place until it is answered. */
+  body:has(.analytics-consent) .whatsapp-chat { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

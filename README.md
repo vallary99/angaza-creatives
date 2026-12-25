@@ -35,7 +35,7 @@ from the calculator, set `active: false`. Once Finance approves the prices, set 
    menu links stay hidden. Add `outcomes` only when the figures are real and approved.
 5. Check `app/privacy/page.tsx` and `app/terms/page.tsx` against how the business really works
    (registered name, providers, retention periods) and have a Kenyan advocate review them.
-   Update them before adding analytics, advertising tags or a mailing list.
+   Update them before adding advertising tags or a mailing list.
 6. `lib/guard.ts` limits each visitor to five requests in ten minutes. Add a rate limit at the host for firmer protection.
 
 ## How submissions work
@@ -44,6 +44,11 @@ from the calculator, set `active: false`. Once Finance approves the prices, set 
 `lib/integrations` (`email.ts`, `storage.ts`). Add a channel by writing a function that returns
 `"sent"` or `"off"` and listing it in `lib/integrations/index.ts`. Once an enquiry is delivered, the visitor
 receives a confirmation. Both emails are written in `lib/emails.ts`.
+
+## Analytics
+
+Set `NEXT_PUBLIC_GA_ID` to turn on Google Analytics (`lib/analytics.ts`). It loads only after a visitor chooses Accept,
+and a delivered form is counted as a `generate_lead` event with `form` set to `enquiry` or `quotation`.
 
 ## Navigation
 

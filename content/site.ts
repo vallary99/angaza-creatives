@@ -8,6 +8,9 @@ export const site = {
     "Angaza Creatives is a creative and growth agency in Nairobi. We unite brand strategy, design, digital marketing and web to help businesses grow.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.angazacreatives.com",
 
+  /** Google Analytics Measurement ID (G-...). Empty: no analytics and no cookie question. */
+  analyticsId: (process.env.NEXT_PUBLIC_GA_ID ?? "").trim(),
+
   email: "info@angazacreatives.com",
   /** Calls and WhatsApp. */
   phone: "+254 718 545 624",

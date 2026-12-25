@@ -8,6 +8,7 @@ import { ChoiceTile, FieldError, SelectField, TextArea, TextField } from "@/comp
 import { SubmitOutcome } from "@/components/ui/NotConnected";
 import { quoteServices } from "@/content/pricing";
 import { budgetRanges, contactMethods, industries } from "@/content/site";
+import { countLead } from "@/lib/analytics";
 import { clearDraft, readDraft, saveDraft } from "@/lib/drafts";
 import { contactSchema, type ContactRequest } from "@/lib/schemas";
 import { submitContact, type SubmitResult } from "@/lib/submit";
@@ -27,7 +28,7 @@ export function ContactForm() {
   const onSubmit = async (data: ContactRequest) => {
     const result = await submitContact(data);
     setOutcome({ result, data });
-    if (result === "delivered") { reset(empty); clearDraft("contact"); }
+    if (result === "delivered") { countLead("enquiry"); reset(empty); clearDraft("contact"); }
   };
   if (outcome) {
     return (

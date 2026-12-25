@@ -24,6 +24,7 @@ const sections: LegalSection[] = [
       <li><strong>When you contact us directly:</strong> the details in your email, call or WhatsApp message, including the number or address you use.</li>
       <li><strong>When you become a client:</strong> the contact, billing and project information we need to do the work.</li>
       <li><strong>When you visit the website:</strong> the company that hosts it may record technical information, such as your IP address, browser and the time of your visit, to keep it secure and working.</li>
+      <li><strong>When you accept analytics cookies:</strong> the pages you view, how you reached us, your approximate location, your device and browser, and whether you sent a form. We do not send Google your name, contact details or answers.</li>
     </ul>
     <p>Please do not send us sensitive information, such as health details, identity documents or passwords, through our forms.</p>
   </> },
@@ -34,6 +35,7 @@ const sections: LegalSection[] = [
       <li><strong>To deliver and bill for our services.</strong> This is necessary for our contract with you.</li>
       <li><strong>To keep tax and business records.</strong> This is a legal obligation.</li>
       <li><strong>To protect the website and our business from misuse.</strong> This is a legitimate interest, which we balance against your rights.</li>
+      <li><strong>To learn which pages are useful.</strong> We use Google Analytics for this only with your consent, which you may withdraw at any time.</li>
       <li><strong>To send you news or offers.</strong> We do this only with your consent. You may withdraw it at any time, and every message will tell you how.</li>
     </ul>
     <p>Sending an enquiry does not add you to a marketing list. A person reviews every request, and we do not make decisions about you by automated means alone.</p>
@@ -47,6 +49,7 @@ const sections: LegalSection[] = [
     <ul>
       <li>providers of the website hosting, email, form delivery and storage that we use to run our business;</li>
       <li>WhatsApp, owned by Meta, when you choose to message us there. Its own privacy policy also applies;</li>
+      <li>Google, which provides Google Analytics, if you accept analytics cookies. <a className="link" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">Read how Google uses this information</a>;</li>
       <li>specialists who work with us on your project, under a duty of confidentiality;</li>
       <li>professional advisers, such as accountants and lawyers; and</li>
       <li>public authorities, where the law requires it.</li>
@@ -61,13 +64,16 @@ const sections: LegalSection[] = [
       <li><strong>Enquiries and quotations that do not become projects:</strong> up to 12 months after our last contact.</li>
       <li><strong>Client and project records:</strong> for the length of our work together, then for as long as we need them to meet legal duties or resolve disputes.</li>
       <li><strong>Invoices and tax records:</strong> at least five years, as Kenyan tax law requires.</li>
+      <li><strong>Analytics:</strong> cookies for up to 12 months. Google deletes detailed visit records after no more than 14 months; we may keep totals that identify nobody.</li>
       <li><strong>Marketing contacts:</strong> until you withdraw your consent.</li>
     </ul>
     <p>We then delete the information or make it anonymous.</p>
   </> },
   { id: "cookies", title: "Cookies and your browser", body: <>
-    <p>This website sets no advertising or analytics cookies. While you complete a form, your answers are saved in your own browser so that you do not lose them if you change page. They stay on your device and clear when you close the tab.</p>
-    <p>If we introduce analytics or advertising tools, we will update this policy first and ask for your consent where it is needed.</p>
+    <p>We use Google Analytics to count visits, and only if you choose Accept. It then sets cookies whose names begin with <strong>_ga</strong>, which recognise your browser for up to 12 months. If you decline, no analytics runs and no cookies are set. We do not use advertising cookies.</p>
+    <p>To change your choice, select <strong>Cookie settings</strong> at the bottom of any page. Declining there also removes the cookies. We remember your answer in your browser for 12 months, then ask again.</p>
+    <p>While you complete a form, your answers are saved in your own browser so that you do not lose them if you change page. They stay on your device and clear when you close the tab.</p>
+    <p>If we introduce advertising tools, we will update this policy first and ask for your consent.</p>
   </> },
   { id: "protect", title: "How we protect it", body: <>
     <p>We limit access to the people who need it, protect our accounts and choose providers with suitable security. No system is completely secure. If a breach puts you at real risk of harm, we will notify the Data Commissioner within 72 hours of becoming aware of it, and tell you as soon as reasonably practical.</p>
@@ -100,6 +106,6 @@ const sections: LegalSection[] = [
 ];
 
 export default function Privacy() {
-  return <LegalPage title="Privacy Policy" intro="You trust us with your details when you get in touch. This page explains what we do with them and the choices you have." updated="25 December 2026" summary={summary} sections={sections}
+  return <LegalPage title="Privacy Policy" intro="You trust us with your details when you get in touch. This page explains what we do with them and the choices you have." updated="26 December 2026" summary={summary} sections={sections}
     closing={{ title: "A question about your privacy?", text: "Tell us what you need and we will respond personally.", subject: "Privacy request" }} />;
 }

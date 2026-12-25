@@ -2,6 +2,7 @@ import Link from "next/link";
 import { categoryPath } from "@/content/service-pages";
 import { serviceCategories } from "@/content/services";
 import { navigation, site, telLink } from "@/content/site";
+import { CookieSettings } from "./AnalyticsConsent";
 import { Logo } from "./Logo";
 import { SocialLinks } from "./SocialLinks";
 
@@ -21,7 +22,7 @@ export function Footer() {
           <SocialLinks className="mt-5" />
         </div>
       </div>
-      <div className="wrap"><div className="flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-dusty pt-8 pb-40 lg:pb-24 text-[0.95rem]"><p>© {new Date().getFullYear()} {site.name}</p><nav aria-label="Legal" className="flex gap-x-7"><Link className="hover:underline" href="/privacy">Privacy Policy</Link><Link className="hover:underline" href="/terms">Website Terms</Link></nav></div></div>
+      <div className="wrap"><div className="flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-dusty pt-8 pb-40 lg:pb-24 text-[0.95rem]"><p>© {new Date().getFullYear()} {site.name}</p><nav aria-label="Legal" className="flex flex-wrap gap-x-7 gap-y-2"><Link className="hover:underline" href="/privacy">Privacy Policy</Link><Link className="hover:underline" href="/terms">Website Terms</Link><CookieSettings /></nav></div></div>
     </footer>
   );
 }

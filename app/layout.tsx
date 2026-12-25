@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { AnalyticsConsent } from "@/components/layout/AnalyticsConsent";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -29,7 +30,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en-KE" className={fontVariables}>
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-cream focus:text-wine focus:px-5 focus:py-3 focus:font-medium">Skip to content</a>
-        <Header /><main id="main" tabIndex={-1} className="outline-none">{children}</main><Footer /><WhatsAppChat /><BottomNav />
+        <Header /><main id="main" tabIndex={-1} className="outline-none">{children}</main><Footer /><WhatsAppChat /><AnalyticsConsent /><BottomNav />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([organisation, website]) }} />
       </body>
     </html>

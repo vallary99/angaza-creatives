@@ -10,6 +10,7 @@ import { SelectField, TextArea, TextField } from "@/components/ui/Fields";
 import { SubmitOutcome } from "@/components/ui/NotConnected";
 import { activeQuoteServices, pricing } from "@/content/pricing";
 import { budgetRanges, industries } from "@/content/site";
+import { countLead } from "@/lib/analytics";
 import { clearDraft, useDraft } from "@/lib/drafts";
 import { describePrice, estimate, startingPrice, visibleQuestions, type Answer } from "@/lib/quote-engine";
 import { personSchema, projectSchema } from "@/lib/schemas";
@@ -65,7 +66,10 @@ function QuoteForm({ value: d, patch, set, ready }: ReturnType<typeof useDraft<Q
       return focus(gap ? `q-${gap.id}-${missing(gap.id)[0]}` : "service-choices");
     }
     if (!(await trigger(undefined, { shouldFocus: true }))) return;
-    setSending(true); setOutcome(await submitQuote(request)); setSending(false);
+    setSending(true);
+    const result = await submitQuote(request);
+    if (result === "delivered") countLead("quotation");
+    setOutcome(result); setSending(false);
   };
   const f = (n: keyof QuoteFields) => ({ id: `quote-${n}`, error: errors[n]?.message, ...register(n) });
 
