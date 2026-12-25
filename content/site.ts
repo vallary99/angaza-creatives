@@ -6,7 +6,7 @@ export const site = {
   tagline: "Illuminate Your Brand.",
   description:
     "Angaza Creatives is a creative and growth agency in Nairobi. We unite brand strategy, design, digital marketing and web to help businesses grow.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://angazacreatives.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.angazacreatives.com",
 
   email: "info@angazacreatives.com",
   /** Calls and WhatsApp. */
@@ -53,6 +53,6 @@ export const whatsappLink = (text: string) =>
   site.whatsappNumber ? `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(text)}` : null;
 
 export const mailLink = (subject: string, body: string) =>
-  `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\r?\n/g, "\r\n"))}`;
 
 export const telLink = `tel:${site.phone.replace(/\s/g, "")}`;

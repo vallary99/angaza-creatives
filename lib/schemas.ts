@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { budgetRanges, contactMethods, industries } from "@/content/site";
-import { pricing } from "@/content/pricing";
+import { activeQuoteServices, pricing } from "@/content/pricing";
 
 const oneOf = (values: readonly string[], message: string) => z.string().refine((v) => values.includes(v), message);
 
@@ -27,7 +27,7 @@ export const contactSchema = z.object({
   name, email, phone,
   company: z.string().trim().min(2, "Enter your company or business name").max(160),
   industry: oneOf(industries, "Choose your industry"),
-  interests: z.array(z.string()).min(1, "Choose at least one"),
+  interests: z.array(oneOf(activeQuoteServices.map((s) => s.name), "Choose from the list")).min(1, "Choose at least one"),
   budget: oneOf(budgetRanges.map((b) => b.value), "Choose a budget range"),
   method: oneOf(contactMethods, "Choose how we should reply"),
   message: z.string().trim().min(1, "Enter your message").max(2000, "Keep this under 2,000 characters"),

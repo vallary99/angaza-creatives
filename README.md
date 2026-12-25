@@ -29,20 +29,21 @@ from the calculator, set `active: false`. Once Finance approves the prices, set 
 
 1. Contact details live in `content/site.ts`. Add social links there when the profiles exist.
 2. Set `NEXT_PUBLIC_SITE_URL` to the live address.
-3. Connect submissions. Set the three Resend variables, `SUBMISSIONS_WEBHOOK_URL`, or both.
+3. Connect submissions. Verify the domain in Resend and set `RESEND_API_KEY`, set `SUBMISSIONS_WEBHOOK_URL`, or both.
    Until then the forms ask visitors to send their completed request by WhatsApp or email.
 4. Add real projects to `content/projects.ts`. While the list is empty, the Work page and its
    menu links stay hidden. Add `outcomes` only when the figures are real and approved.
 5. Check `app/privacy/page.tsx` and `app/terms/page.tsx` against how the business really works
    (registered name, providers, retention periods) and have a Kenyan advocate review them.
    Update them before adding analytics, advertising tags or a mailing list.
-6. Add spam protection or rate limiting for the two API routes.
+6. `lib/guard.ts` limits each visitor to five requests in ten minutes. Add a rate limit at the host for firmer protection.
 
 ## How submissions work
 
 `components` -> `lib/submit.ts` -> `app/api/*` (validates, recalculates the price) ->
 `lib/integrations` (`email.ts`, `storage.ts`). Add a channel by writing a function that returns
-`"sent"` or `"off"` and listing it in `lib/integrations/index.ts`.
+`"sent"` or `"off"` and listing it in `lib/integrations/index.ts`. Once an enquiry is delivered, the visitor
+receives a confirmation. Both emails are written in `lib/emails.ts`.
 
 ## Navigation
 

@@ -14,7 +14,7 @@ import { clearDraft, useDraft } from "@/lib/drafts";
 import { describePrice, estimate, startingPrice, visibleQuestions, type Answer } from "@/lib/quote-engine";
 import { personSchema, projectSchema } from "@/lib/schemas";
 import { submitQuote, type SubmitResult } from "@/lib/submit";
-import { budgetLabel, quoteText } from "@/lib/summary";
+import { budgetLabel, quoteSubject, quoteText } from "@/lib/summary";
 import { emptyQuote, toRequest, type QuoteDraft, type QuoteFields } from "./draft";
 import { QuestionField } from "./QuestionField";
 import { Quotation } from "./Quotation";
@@ -73,7 +73,7 @@ function QuoteForm({ value: d, patch, set, ready }: ReturnType<typeof useDraft<Q
     const restart = () => { clearDraft("quote"); set(emptyQuote); setOutcome(null); setTried(false); };
     return (
       <div className="wrap max-w-4xl! py-20 sm:py-32">
-        <SubmitOutcome result={outcome} subject={`Quotation request: ${request.project.business}`} text={quoteText(request)} sent="We will review your requirements and reply with a detailed quotation.">
+        <SubmitOutcome result={outcome} name={request.person.name} subject={quoteSubject(request)} text={quoteText(request)} sent={`Your request has been sent. We will review your requirements and reply with a detailed quotation at ${request.person.email}.`}>
           <button type="button" className="link mt-7 block" onClick={outcome === "delivered" ? restart : () => setOutcome(null)}>{outcome === "delivered" ? "Start a new request" : "Return to my request"}</button>
         </SubmitOutcome>
       </div>

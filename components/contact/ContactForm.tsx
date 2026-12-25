@@ -11,7 +11,7 @@ import { budgetRanges, contactMethods, industries } from "@/content/site";
 import { clearDraft, readDraft, saveDraft } from "@/lib/drafts";
 import { contactSchema, type ContactRequest } from "@/lib/schemas";
 import { submitContact, type SubmitResult } from "@/lib/submit";
-import { budgetLabel, contactText } from "@/lib/summary";
+import { budgetLabel, contactSubject, contactText } from "@/lib/summary";
 
 const empty: ContactRequest = { name: "", email: "", phone: "", company: "", industry: "", interests: [], budget: "", method: "", message: "" };
 
@@ -31,7 +31,7 @@ export function ContactForm() {
   };
   if (outcome) {
     return (
-      <SubmitOutcome result={outcome.result} subject={`Website enquiry: ${outcome.data.company}`} text={contactText(outcome.data)} sent={`We will reply by ${outcome.data.method === "Email" ? "email" : outcome.data.method === "Phone" ? "phone" : "WhatsApp"} to discuss your project.`}>
+      <SubmitOutcome result={outcome.result} name={outcome.data.name} subject={contactSubject(outcome.data)} text={contactText(outcome.data)} sent={`Your enquiry has been sent. We will reply ${outcome.data.method === "Email" ? `by email at ${outcome.data.email}` : `${outcome.data.method === "Phone" ? "by phone" : "on WhatsApp"} at ${outcome.data.phone}`}.`}>
         <button type="button" className="link mt-7 block text-wine" onClick={() => setOutcome(null)}>{outcome.result === "delivered" ? "Send another enquiry" : "Back to my details"}</button>
       </SubmitOutcome>
     );
