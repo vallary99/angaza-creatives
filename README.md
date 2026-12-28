@@ -61,10 +61,13 @@ and the WhatsApp icon just above the bar.
 White carries the pages. Soft creme (#F8F4EF) supports it; burgundy (#5A0F1F) is for text, buttons and
 pictures; dusty pink (#C8A49F) is for lines and pictures. Playfair Display Regular sets the
 hero and section headings. DM Sans sets everything else: Medium for subheadings and navigation, Regular for
-body text, SemiBold for buttons, and Medium in capitals for labels and captions (the `.label` class). The logo is the wordmark alone, in its own burgundy (#5A0F1F):
-`public/images/logo.svg`, a light version for dark surfaces, and `app/icon.svg` with its letter A. All are traced
-from the supplied PNG; swap in the designer's vector files if you have them. Nothing moves by
+body text, SemiBold for buttons, and Medium in capitals for labels and captions (the `.label` class). The logo is the
+ANGAZA CREATIVES lettering whose first A interlocks with a C, in its own burgundy (#5A0F1F):
+`public/images/angaza-logo.svg`, `angaza-logo-light.svg` for dark surfaces and `angaza-email-logo.png` for emails.
+The interlocking A and C stand alone at small sizes: `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png` and the
+About icon. All come from the vector artwork in the Option B logo PDF. `email-logo.png` stays for emails already sent. Nothing moves by
 itself. Every page opens and closes in the same daylight (`components/ui/Daylight.tsx`). Images, in `public/images`:
 `light-*.webp` (the wall), `portrait.webp` (the homepage figure, enlarged from the mock-up; replace it with a cut-out
-from the original photo, 1600px or wider) and `strategy`, `branding` and `butterfly` (the fold-out butterfly card), `growth`, `technology`, `studio`, `lamp` and `table` `.jpg`.
+from the original photo, 1600px or wider) and `strategy-2`, `branding-2` and `butterfly` (the fold-out butterfly card), `growth-2`, `technology-2`, `studio-2`, `lamp` and `table-2` `.jpg`.
+Browsers keep images for up to a month, so give a changed picture a new file name.
 These are computer-generated scenes of the agency's own materials, not photographs of client work.

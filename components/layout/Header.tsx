@@ -20,7 +20,7 @@ export function Header() {
   return (
     <header className={`fixed inset-x-0 top-0 z-40 border-b text-wine transition-colors duration-200 ${solid ? "border-dusty bg-white" : "border-transparent"}`}>
       <div className="wrap relative flex h-20 items-center justify-between gap-3 sm:gap-6">
-        <Link href="/" aria-label="Angaza Creatives, home" className="shrink-0"><Logo className="h-9 w-auto min-[360px]:h-10 sm:h-12" /></Link>
+        <Link href="/" aria-label="Angaza Creatives, home" className="shrink-0"><Logo className="h-8 w-auto min-[360px]:h-9 sm:h-11" /></Link>
         <div className="flex items-center gap-9">
           <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
             {navigation.map((n) => (

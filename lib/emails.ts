@@ -45,7 +45,7 @@ const page = (preview: string, rows: string, footer: string) => `<!doctype html>
 <div style="display:none;max-height:0;overflow:hidden">${esc(preview)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${cream}" style="background:${cream}"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
-<tr><td align="center" bgcolor="${wine}" style="padding:34px 24px;background:${wine}"><img src="${esc(site.url)}/images/email-logo.png" width="190" alt="${esc(site.name)}" style="display:block;border:0;width:190px;height:auto;${serif};font-size:24px;color:${cream}"></td></tr>
+<tr><td align="center" bgcolor="${wine}" style="padding:34px 24px;background:${wine}"><img src="${esc(site.url)}/images/angaza-email-logo.png" width="190" alt="${esc(site.name)}" style="display:block;border:0;width:190px;height:auto;${serif};font-size:24px;color:${cream}"></td></tr>
 ${rows}
 <tr><td align="center" style="padding:26px 28px 36px;${sans};font-size:13px;line-height:1.7;color:${wine}">${footer}</td></tr>
 </table></td></tr></table></body></html>`;

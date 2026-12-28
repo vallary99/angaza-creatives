@@ -24,7 +24,7 @@ const values = [
 export default function About() {
   return (
     <>
-      <PageHeader title="A creative growth partner for ambitious brands" image={{ src: "/images/studio.jpg", alt: "A framed print reading Illuminate Your Brand, resting against a sunlit wall beside a stack of books" }}><p>We bring strategy, creativity and technology together to help businesses build competitive brands and achieve sustainable, measurable growth.</p></PageHeader>
+      <PageHeader title="A creative growth partner for ambitious brands" image={{ src: "/images/studio-2.jpg", alt: "A framed print reading Illuminate Your Brand, resting against a sunlit wall beside a stack of books" }}><p>We bring strategy, creativity and technology together to help businesses build competitive brands and achieve sustainable, measurable growth.</p></PageHeader>
       <section className="wrap flex flex-col items-center py-28 text-center sm:py-44">
         <h2 className="max-w-[16em] text-[clamp(2rem,1.3rem+2.6vw,3.9rem)]">Exceptional businesses deserve to be seen by the people they serve best.</h2>
         <p className="mt-8 max-w-2xl text-lead">We founded Angaza to bring every growth discipline to one table, so businesses move beyond simply being online and build brands that stand apart, attract customers and grow.</p>
@@ -37,7 +37,7 @@ export default function About() {
           <h2 id="growth" className="max-w-[13em] text-[clamp(2rem,1.3rem+2.6vw,3.9rem)]">Your customers experience one brand. We build it as one.</h2>
           <p className="mt-7 max-w-xl text-lead">When strategy, design, technology and marketing are planned together, each one strengthens the rest.</p>
         </div>
-        <div className="relative aspect-[4/3] sm:aspect-[12/5]"><Image src="/images/table.jpg" alt="A brand strategy, positioning map, website, growth report, phone and business cards laid out together in window light" fill sizes="100vw" className="object-cover" /></div>
+        <div className="relative aspect-[4/3] sm:aspect-[12/5]"><Image src="/images/table-2.jpg" alt="A brand strategy, positioning map, website, growth report, phone and business cards laid out together in window light" fill sizes="100vw" className="object-cover" /></div>
         <dl className="wrap grid gap-12 pt-16 pb-28 sm:pt-20 sm:pb-44 md:grid-cols-3 md:gap-16">{growth.map(([n, t]) => <div key={n}><dt className="font-display text-[clamp(1.7rem,1.4rem+1vw,2.3rem)]">{n}</dt><dd className="mt-3 max-w-sm">{t}</dd></div>)}</dl>
       </section>
       <section aria-labelledby="different" className="wrap grid gap-14 pb-28 sm:pb-44 lg:grid-cols-[1fr_1.5fr] lg:gap-24">

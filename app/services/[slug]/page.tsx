@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = find((await params).slug);
   if (!c) return {};
   const { title, description } = categoryPages[c.id], url = categoryPath(c.id);
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, siteName: site.name, type: "website", locale: "en_KE", images: [{ url: `/images/${c.id}.jpg`, width: 1600, height: 1280 }] } };
+  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, siteName: site.name, type: "website", locale: "en_KE", images: [{ url: `/images/${c.id}-2.jpg`, width: 1600, height: 1280 }] } };
 }
 
 export default async function ServiceCategory({ params }: Props) {

@@ -10,5 +10,5 @@ const scenes: Record<string, string> = {
 
 /** What each discipline produces, photographed in the same daylight as the rest of the site. */
 export const Visual = ({ kind, className = "", sizes = "(min-width: 64rem) 50vw, 100vw", priority }: { kind: string; className?: string; sizes?: string; priority?: boolean }) => (
-  <span className={`relative block overflow-hidden ${className}`}><Image src={`/images/${kind}.jpg`} alt={scenes[kind]} fill priority={priority} sizes={sizes} className="object-cover" /></span>
+  <span className={`relative block overflow-hidden ${className}`}><Image src={`/images/${kind === "butterfly" ? kind : `${kind}-2`}.jpg`} alt={scenes[kind]} fill priority={priority} sizes={sizes} className="object-cover" /></span>
 );

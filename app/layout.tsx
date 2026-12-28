@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} | ${site.tagline}`, template: `%s | ${site.name}` },
   description: site.description,
-  openGraph: { siteName: site.name, type: "website", locale: "en_KE", images: [{ url: "/images/share.jpg", width: 1200, height: 630, alt: "Illuminate Your Brand, lit by daylight, beside a woman in a burgundy blazer" }] },
+  openGraph: { siteName: site.name, type: "website", locale: "en_KE", images: [{ url: "/images/share-2.jpg", width: 1200, height: 630, alt: "Illuminate Your Brand, lit by daylight, beside a woman in a burgundy blazer" }] },
   twitter: { card: "summary_large_image" },
 };
 export const viewport: Viewport = { themeColor: "#ffffff", viewportFit: "cover" };
@@ -21,7 +21,7 @@ export const viewport: Viewport = { themeColor: "#ffffff", viewportFit: "cover" 
 const website = { "@context": "https://schema.org", "@type": "WebSite", "@id": `${site.url}/#website`, url: site.url, name: site.name, inLanguage: "en-KE", publisher: { "@id": `${site.url}/#organisation` } };
 const organisation = {
   "@context": "https://schema.org", "@type": "ProfessionalService",
-  name: site.name, slogan: site.tagline, description: site.description, url: site.url, logo: `${site.url}/images/logo.svg`, email: site.email, telephone: site.phone, areaServed: { "@type": "Country", name: "Kenya" }, image: `${site.url}/images/share.jpg`, sameAs: site.social.map((s) => s.href).filter(Boolean), "@id": `${site.url}/#organisation`,
+  name: site.name, slogan: site.tagline, description: site.description, url: site.url, logo: `${site.url}/images/angaza-logo.svg`, email: site.email, telephone: site.phone, areaServed: { "@type": "Country", name: "Kenya" }, image: `${site.url}/images/share-2.jpg`, sameAs: site.social.map((s) => s.href).filter(Boolean), "@id": `${site.url}/#organisation`,
   address: { "@type": "PostalAddress", addressLocality: "Nairobi", addressCountry: "KE" },
 };
 

@@ -27,7 +27,7 @@ export function Quotation({ draft, estimate: e, onCurrency }: Props) {
     <div className="grid gap-8">
       <article aria-label="Estimated quotation" className="print-plain rounded-lg border border-dusty bg-white p-5 sm:p-10 lg:p-14">
         <div className="flex flex-wrap items-start justify-between gap-6 border-b border-wine pb-8">
-          <div><Logo className="h-10 w-auto sm:h-12" /><p className="mt-4 text-wine">Estimated quotation, {today.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p></div>
+          <div><Logo className="h-9 w-auto sm:h-11" /><p className="mt-4 text-wine">Estimated quotation, {today.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</p></div>
           <CurrencySwitch value={c} onChange={onCurrency} />
         </div>
         <div className="grid gap-8 py-8 sm:grid-cols-2">

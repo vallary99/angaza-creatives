@@ -19,15 +19,15 @@ export async function quotePdf(d: QuoteRequest & { currency: Currency }, e: Esti
     y += lines.length * 4.8 + 1; pdf.setDrawColor("#c8a49f"); pdf.setLineWidth(0.2); pdf.line(L, y - 1.6, R, y - 1.6); y += 3;
   };
   // Vector logo, 56 mm wide.
-  const scale = 56 / 1180, draw = (d: string, colour: string) => {
+  const scale = 56 / 1200, draw = (d: string, colour: string) => {
     pdf.setFillColor(colour);
     pdf.path((d.match(/[MLCZ][^MLCZ]*/g) ?? []).map((s) => ({
       op: ({ M: "m", L: "l", C: "c", Z: "h" } as Record<string, string>)[s[0]],
-      c: (s.slice(1).match(/[\d.]+/g) ?? []).map((n, k) => (k % 2 ? 13 + (+n - 487) * scale : L + (+n - 177) * scale)),
-    }))); pdf.fillEvenOdd();
+      c: (s.slice(1).match(/[\d.]+/g) ?? []).map((n, k) => (k % 2 ? 13 + +n * scale : L + +n * scale)),
+    }))); pdf.fill();
   };
   pdf.setFillColor("#f8f4ef"); pdf.rect(0, 0, 210, 40, "F"); draw(wordmark, "#5a0f1f");
-  pdf.setFillColor("#d79a58"); for (const [x, top, w, h] of wordmarkLines) pdf.rect(L + (x - 177) * scale, 13 + (top - 487) * scale, w * scale, h * scale, "F");
+  pdf.setFillColor("#d79a58"); for (const [x, top, w, h] of wordmarkLines) pdf.rect(L + x * scale, 13 + top * scale, w * scale, h * scale, "F");
   font(11);
   pdf.text(`Estimated quotation, ${new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`, R, 26, { align: "right" });
   y = 54;
